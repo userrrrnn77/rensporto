@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  Lock,
   Smartphone,
   Globe,
   LayoutGrid,
@@ -56,12 +55,6 @@ function ProjectCardGrid({ project }: { project: Project }) {
           alt={project.card.title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        {project.private && (
-          <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full border border-gray-alpha-400 bg-background-100/90 px-2 py-1 backdrop-blur-sm">
-            <Lock className="h-2.5 w-2.5 text-gray-700" strokeWidth={2} />
-            <span className="font-mono text-[10px] text-gray-700">private</span>
-          </div>
-        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h2 className="font-sans text-base font-semibold text-gray-1000">
@@ -101,12 +94,6 @@ function ProjectCardList({ project }: { project: Project }) {
           <span className="truncate font-sans text-sm font-semibold text-gray-1000">
             {project.card.title}
           </span>
-          {project.private && (
-            <span className="flex shrink-0 items-center gap-1 rounded-full border border-gray-alpha-400 bg-background-100 px-2 py-0.5 font-mono text-[10px] text-gray-700">
-              <Lock className="h-2.5 w-2.5" strokeWidth={2} />
-              private
-            </span>
-          )}
         </div>
         <p className="mt-0.5 truncate text-xs text-gray-800">
           {project.card.shortDesc}
@@ -140,12 +127,6 @@ function ProjectCardDetail({ project }: { project: Project }) {
             <h2 className="font-sans text-base font-semibold text-gray-1000">
               {project.card.title}
             </h2>
-            {project.private && (
-              <span className="flex items-center gap-1 rounded-full border border-gray-alpha-400 bg-background-100 px-2 py-0.5 font-mono text-[10px] text-gray-700">
-                <Lock className="h-2.5 w-2.5" strokeWidth={2} />
-                private
-              </span>
-            )}
           </div>
           <p className="mt-2 text-sm leading-6 text-gray-900">
             {project.card.shortDesc}
@@ -290,9 +271,12 @@ export function Projects() {
       .finally(() => setIsLoading(false));
   }, []);
 
-  const webPublic = projects.filter((p) => p.category === "web" && !p.private);
-  const webPrivate = projects.filter((p) => p.category === "web" && p.private);
-  const mobileProjects = projects.filter((p) => p.category === "mobile");
+  // The public API only returns public projects; the !p.private filter
+  // is kept as a second line of defence.
+  const webProjects = projects.filter((p) => p.category === "web" && !p.private);
+  const mobileProjects = projects.filter(
+    (p) => p.category === "mobile" && !p.private,
+  );
 
   const showWeb = activeFilter === "all" || activeFilter === "web";
   const showMobile = activeFilter === "all" || activeFilter === "mobile";
@@ -384,35 +368,22 @@ export function Projects() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}>
-              {showWeb && (
-                <>
-                  {(isLoading || webPublic.length > 0) && (
-                    <Section
-                      eyebrow="Web — Public"
-                      icon={Globe}
-                      projects={webPublic}
-                      viewMode={viewMode}
-                      isSkeleton={isLoading}
-                    />
-                  )}
-                  {(isLoading || webPrivate.length > 0) && (
-                    <Section
-                      eyebrow="Web — Private"
-                      icon={Lock}
-                      projects={webPrivate}
-                      viewMode={viewMode}
-                      isSkeleton={isLoading}
-                    />
-                  )}
-                </>
+              {showWeb && (isLoading || webProjects.length > 0) && (
+                <Section
+                  eyebrow="Web"
+                  icon={Globe}
+                  projects={webProjects}
+                  viewMode={viewMode}
+                  isSkeleton={isLoading}
+                />
               )}
-              {showMobile && (
+              {showMobile && (isLoading || mobileProjects.length > 0) && (
                 <Section
                   eyebrow="Mobile"
                   icon={Smartphone}
                   projects={mobileProjects}
                   viewMode={viewMode}
-                  isSkeleton={isLoading || mobileProjects.length === 0}
+                  isSkeleton={isLoading}
                 />
               )}
             </motion.div>

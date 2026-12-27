@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { projectsApi, type Project } from "@/lib/api/projects";
 
 function PinnedProjectCard({ project }: { project: Project }) {
@@ -14,11 +14,6 @@ function PinnedProjectCard({ project }: { project: Project }) {
           alt={project.card.title}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
         />
-        {project.private && (
-          <div className="absolute top-1 right-1 flex items-center gap-0.5 rounded-full border border-gray-alpha-400 bg-background-100/90 px-1.5 py-0.5 backdrop-blur-sm">
-            <Lock className="h-2 w-2 text-gray-700" strokeWidth={2} />
-          </div>
-        )}
       </div>
 
       <div className="min-w-0 flex-1">
@@ -58,7 +53,7 @@ export function PinnedProjects() {
   useEffect(() => {
     projectsApi
       .list()
-      .then((data) => setProjects(data.filter((p) => p.pins)))
+      .then((data) => setProjects(data.filter((p) => p.pins && !p.private)))
       .catch(() => setFetchError(true))
       .finally(() => setIsLoading(false));
   }, []);

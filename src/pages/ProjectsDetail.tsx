@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ExternalLink, Lock, Download } from "lucide-react";
+import { ArrowLeft, ExternalLink, Download } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
@@ -144,7 +144,7 @@ export function ProjectDetail() {
     );
   }
 
-  const { details, private: isPrivate, category } = project;
+  const { details, category } = project;
   const isMobile = category === "mobile";
   const relatedProjects = getRelatedProjects(allProjects, project);
 
@@ -162,7 +162,7 @@ export function ProjectDetail() {
     <section className="mx-auto max-w-300 px-6 py-20 sm:py-28">
       <Title
         title={details.title}
-        description={details.description.slice(0, 10)}
+        description={details.description.slice(0, 155)}
         path={`/projects/${slug}`}
       />
 
@@ -196,12 +196,6 @@ export function ProjectDetail() {
           <span className="font-sans text-xs font-medium uppercase tracking-wide text-gray-900">
             Projects
           </span>
-          {isPrivate && (
-            <span className="flex items-center gap-1 rounded-full border border-gray-alpha-400 bg-background-200 px-2 py-0.5 font-mono text-[10px] text-gray-700">
-              <Lock className="h-2.5 w-2.5" strokeWidth={2} />
-              private
-            </span>
-          )}
         </div>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-1.28px] text-gray-1000 sm:text-4xl sm:tracking-[-2.4px]">
           {details.title}
