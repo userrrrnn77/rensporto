@@ -68,6 +68,10 @@
           }
           document.documentElement.classList.toggle("dark", theme === "dark");
           document.documentElement.style.colorScheme = theme;
+          var locale = localStorage.getItem("locale");
+          if (locale === "id" || locale === "en") {
+            document.documentElement.lang = locale;
+          }
         } catch (e) {}
       })();
     </script>

@@ -1,3 +1,5 @@
+import type { Locale, Widen } from "@/i18n/locale";
+
 export type FeatureCard = {
   title: string;
   description: string;
@@ -11,7 +13,7 @@ export type FeatureCard = {
     | "shield";
 };
 
-export const SERVICES: FeatureCard[] = [
+const SERVICES_ID: FeatureCard[] = [
   {
     title: "Website & CMS",
     description:
@@ -32,7 +34,33 @@ export const SERVICES: FeatureCard[] = [
   },
 ];
 
-export const WORK_PROCESS = [
+const SERVICES_EN = [
+  {
+    title: "Website & CMS",
+    description:
+      "A business website you can update yourself through a dashboard — no need to call a developer every time text, photos, or services change.",
+    icon: "layout",
+  },
+  {
+    title: "Custom Operational Systems",
+    description:
+      "Attendance, branch monitoring, income tracking, and automatic reports in one system, replacing manual reports scattered across chats and spreadsheets.",
+    icon: "database",
+  },
+  {
+    title: "Development & Maintenance",
+    description:
+      "Fixes, new features, and technical support for websites or systems already running, scoped and discussed around what you actually need.",
+    icon: "shield",
+  },
+] satisfies FeatureCard[];
+
+export const SERVICES_BY_LOCALE: Record<Locale, FeatureCard[]> = {
+  id: SERVICES_ID,
+  en: SERVICES_EN,
+};
+
+const WORK_PROCESS_ID = [
   {
     title: "Konsultasi",
     description:
@@ -54,3 +82,33 @@ export const WORK_PROCESS = [
       "Sistem diserahkan beserta panduan penggunaan, dan Anda tahu cara mengoperasikannya tanpa bergantung penuh pada kami.",
   },
 ] as const;
+
+export type WorkProcess = Widen<typeof WORK_PROCESS_ID>;
+
+const WORK_PROCESS_EN = [
+  {
+    title: "Consultation",
+    description:
+      "Tell us about your problem and what you need. We'll help map out the simplest solution that actually solves it.",
+  },
+  {
+    title: "Written quote",
+    description:
+      "Scope, cost, and timeline are agreed in writing up front, so there are no surprises halfway through.",
+  },
+  {
+    title: "Built in stages",
+    description:
+      "Work is shown through demos at every stage, so you can give feedback before everything is finished.",
+  },
+  {
+    title: "Handover & guide",
+    description:
+      "The system is handed over with a usage guide, and you'll know how to run it without depending on us for everything.",
+  },
+] satisfies WorkProcess;
+
+export const WORK_PROCESS_BY_LOCALE: Record<Locale, WorkProcess> = {
+  id: WORK_PROCESS_ID,
+  en: WORK_PROCESS_EN,
+};

@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import {
-  FOOTER_COLUMNS,
-  FOOTER_NOTE,
-  SITE_CONFIG,
-  SOCIAL_LINKS,
+  FOOTER_COLUMNS_BY_LOCALE,
+  FOOTER_NOTE_BY_LOCALE,
+  SITE_CONFIG_BY_LOCALE,
+  SOCIAL_LINKS_BY_LOCALE,
 } from "@/constants";
 import { SOCIAL_ICONS } from "@/lib/social-icons";
+import { useLocale } from "@/context/LocaleContext";
 
 function isExternalHref(href: string) {
   return href.startsWith("http") || href.startsWith("mailto:");
@@ -13,6 +14,10 @@ function isExternalHref(href: string) {
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { locale } = useLocale();
+  const siteConfig = SITE_CONFIG_BY_LOCALE[locale];
+  const footerColumns = FOOTER_COLUMNS_BY_LOCALE[locale];
+  const socialLinks = SOCIAL_LINKS_BY_LOCALE[locale];
 
   return (
     <footer className="border-t border-gray-alpha-400 bg-background-200">
@@ -22,13 +27,13 @@ export function Footer() {
             <Link
               to="/"
               className="font-mono text-sm font-medium text-gray-1000">
-              {SITE_CONFIG.initials}
+              {siteConfig.initials}
             </Link>
             <p className="mt-3 max-w-50 text-sm text-gray-900">
-              {SITE_CONFIG.tagline}
+              {siteConfig.tagline}
             </p>
             <div className="mt-4 flex items-center gap-3">
-              {SOCIAL_LINKS.map((social) => {
+              {socialLinks.map((social) => {
                 const Icon = SOCIAL_ICONS[social.platform];
                 return (
                   <a
@@ -49,7 +54,7 @@ export function Footer() {
             </div>
           </div>
 
-          {FOOTER_COLUMNS.map((column) => (
+          {footerColumns.map((column) => (
             <div key={column.title}>
               <h3 className="font-sans text-sm font-medium text-gray-1000">
                 {column.title}
@@ -76,9 +81,9 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-gray-alpha-400 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-gray-800">
-            © {year} {SITE_CONFIG.name}.
+            © {year} {siteConfig.name}.
           </p>
-          <p className="text-xs text-gray-800">{FOOTER_NOTE}</p>
+          <p className="text-xs text-gray-800">{FOOTER_NOTE_BY_LOCALE[locale]}</p>
         </div>
       </div>
     </footer>

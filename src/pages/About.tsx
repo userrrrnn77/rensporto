@@ -1,11 +1,12 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
-  ABOUT_CONTENT,
-  ABOUT_FUN_FACTS,
-  ABOUT_TIMELINE,
-  SKILL_CATEGORIES,
+  ABOUT_CONTENT_BY_LOCALE,
+  ABOUT_FUN_FACTS_BY_LOCALE,
+  ABOUT_TIMELINE_BY_LOCALE,
+  SKILL_CATEGORIES_BY_LOCALE,
 } from "@/constants";
+import { useLocale } from "@/context/LocaleContext";
 import { SKILL_ICONS } from "@/lib/skill-icons";
 import { Link } from "react-router-dom";
 import { Title } from "@/components/common/Title";
@@ -16,6 +17,11 @@ const fadeUp = {
 };
 
 export function About() {
+  const { locale, t } = useLocale();
+  const aboutContent = ABOUT_CONTENT_BY_LOCALE[locale];
+  const aboutTimeline = ABOUT_TIMELINE_BY_LOCALE[locale];
+  const skillCategories = SKILL_CATEGORIES_BY_LOCALE[locale];
+  const aboutFunFacts = ABOUT_FUN_FACTS_BY_LOCALE[locale];
   const scrollRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: scrollRef,
@@ -27,8 +33,8 @@ export function About() {
   return (
     <section className="mx-auto max-w-300 px-6 py-20 sm:py-28">
       <Title
-        title="Tentang"
-        description="Kenalan dengan Rendy, founder RensDev — jasa pembuatan website dan sistem operasional untuk UMKM dan usaha multi-cabang."
+        title={t.meta.aboutTitle}
+        description={t.meta.aboutDescription}
         path="/about"
       />
       <motion.div
@@ -39,7 +45,7 @@ export function About() {
         className="flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-blue-700" />
         <span className="font-sans text-xs font-medium uppercase tracking-wide text-gray-900">
-          {ABOUT_CONTENT.eyebrow}
+          {aboutContent.eyebrow}
         </span>
       </motion.div>
 
@@ -53,7 +59,7 @@ export function About() {
           ease: [0.175, 0.885, 0.32, 1.1],
         }}
         className="mt-4 max-w-150 text-3xl font-semibold tracking-[-1.28px] text-gray-1000 sm:text-4xl sm:tracking-[-2.4px]">
-        {ABOUT_CONTENT.heading}
+        {aboutContent.heading}
       </motion.h1>
 
       <div
@@ -69,7 +75,7 @@ export function About() {
             ease: [0.175, 0.885, 0.32, 1.1],
           }}
           className="space-y-5">
-          {ABOUT_CONTENT.bio.map((paragraph, index) => (
+          {aboutContent.bio.map((paragraph, index) => (
             <p
               key={index}
               className="text-base leading-7 text-gray-900 sm:text-lg sm:leading-8">
@@ -79,10 +85,10 @@ export function About() {
 
           <div className="mt-20 pt-8">
             <h2 className="font-sans text-sm font-medium uppercase tracking-wide text-gray-800">
-              Perjalanan sampai di sini
+              {t.about.journeyHeading}
             </h2>
             <div className="mt-6 space-y-8 pl-6">
-              {ABOUT_TIMELINE.map((entry) => (
+              {aboutTimeline.map((entry) => (
                 <div key={entry.year} className="relative">
                   <span className="absolute top-1 -left-6.75 h-2.5 w-2.5 rounded-full border-2 border-background-100 bg-blue-700" />
                   <span className="font-mono text-xs text-gray-800">
@@ -112,7 +118,7 @@ export function About() {
                 ease: [0.175, 0.885, 0.32, 1.1],
               }}
               className="space-y-6 rounded-md border border-gray-alpha-400 bg-background-200 p-6">
-              {SKILL_CATEGORIES.map((category) => (
+              {skillCategories.map((category) => (
                 <div key={category.title}>
                   <h2 className="font-sans text-sm font-medium text-gray-1000">
                     {category.title}
@@ -148,7 +154,7 @@ export function About() {
             ease: [0.175, 0.885, 0.32, 1.1],
           }}
           className="space-y-6 rounded-md border border-gray-alpha-400 bg-background-200 p-6 lg:hidden">
-          {SKILL_CATEGORIES.map((category) => (
+          {skillCategories.map((category) => (
             <div key={category.title}>
               <h2 className="font-sans text-sm font-medium text-gray-1000">
                 {category.title}
@@ -182,10 +188,10 @@ export function About() {
         }}
         className="mt-16 rounded-md border border-gray-alpha-400 bg-background-200 p-6">
         <h2 className="font-sans text-sm font-medium uppercase tracking-wide text-gray-800">
-          Prinsip kerja
+          {t.about.principlesHeading}
         </h2>
         <ul className="mt-4 space-y-2">
-          {ABOUT_FUN_FACTS.map((fact, index) => (
+          {aboutFunFacts.map((fact, index) => (
             <li
               key={index}
               className="flex gap-2 text-sm leading-6 text-gray-900">

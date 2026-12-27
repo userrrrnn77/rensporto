@@ -1,7 +1,13 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Lock } from "lucide-react";
-import type { Project } from "@/lib/api/projects";
+import {
+  projectCardTitle,
+  projectShortDesc,
+  type Project,
+} from "@/lib/api/projects";
+import { useLocale } from "@/context/LocaleContext";
+import { EngagementBadge } from "@/components/projects/EngagementBadge";
 
 const MAX_RELATED = 5;
 
@@ -19,6 +25,8 @@ export function getRelatedProjects(
 }
 
 function RelatedProjectCard({ project }: { project: Project }) {
+  const { locale } = useLocale();
+  const title = projectCardTitle(project, locale);
   return (
     <Link
       to={`/projects/${project.slug}`}
@@ -26,14 +34,14 @@ function RelatedProjectCard({ project }: { project: Project }) {
       <div className="h-14 w-14 shrink-0 overflow-hidden rounded-sm border border-gray-alpha-300 bg-gray-100">
         <img
           src={project.card.coverCard}
-          alt={project.card.title}
+          alt={title}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
         />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
           <span className="truncate font-sans text-sm font-medium text-gray-1000">
-            {project.card.title}
+            {title}
           </span>
           {project.private && (
             <Lock
@@ -43,8 +51,9 @@ function RelatedProjectCard({ project }: { project: Project }) {
           )}
         </div>
         <p className="mt-0.5 truncate text-xs text-gray-800">
-          {project.card.shortDesc}
+          {projectShortDesc(project, locale)}
         </p>
+        <EngagementBadge engagement={project.engagement} className="mt-1.5" />
       </div>
       <ArrowRight
         className="h-3.5 w-3.5 shrink-0 text-gray-600 transition-transform group-hover:translate-x-0.5"
@@ -61,6 +70,7 @@ export function RelatedProjects({
   projects: Project[];
   category: string;
 }) {
+  const { t } = useLocale();
   if (projects.length === 0) return null;
 
   return (
@@ -74,7 +84,7 @@ export function RelatedProjects({
       }}
       className="mt-10 border-t border-gray-alpha-400 pt-10 lg:mt-0 lg:border-t-0 lg:pt-0">
       <h2 className="font-sans text-sm font-medium uppercase tracking-wide text-gray-800">
-        More {category} projects
+        {t.related.heading.replace("{category}", category)}
       </h2>
       <div className="mt-4 space-y-2">
         {projects.map((project) => (

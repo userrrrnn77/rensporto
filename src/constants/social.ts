@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/locale";
+
 export type SocialPlatform = "github" | "instagram" | "tiktok" | "email";
 
 export type SocialLink = {
@@ -6,7 +8,8 @@ export type SocialLink = {
   href: string;
 };
 
-export const SOCIAL_LINKS: SocialLink[] = [
+// Platform names are proper nouns, identical in both locales.
+const SOCIAL_LINKS: SocialLink[] = [
   {
     platform: "github",
     label: "GitHub",
@@ -28,3 +31,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
     href: "mailto:rendyharvest@gmail.com",
   },
 ];
+
+export const SOCIAL_LINKS_BY_LOCALE: Record<Locale, SocialLink[]> = {
+  id: SOCIAL_LINKS,
+  en: SOCIAL_LINKS,
+};

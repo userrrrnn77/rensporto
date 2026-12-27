@@ -10,11 +10,16 @@ import {
   AlignJustify,
 } from "lucide-react";
 import {
+  projectCardTitle,
+  projectShortDesc,
   projectsApi,
   type Project,
   type ProjectCategory,
 } from "@/lib/api/projects";
 import { Title } from "@/components/common/Title";
+import { useLocale } from "@/context/LocaleContext";
+import { EngagementBadge } from "@/components/projects/EngagementBadge";
+import type { Dictionary } from "@/i18n/dictionary";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 12 },
@@ -24,25 +29,31 @@ const fadeUp = {
 type Filter = "all" | ProjectCategory;
 type ViewMode = "grid" | "list" | "detail";
 
-const FILTERS: { label: string; value: Filter }[] = [
-  { label: "All", value: "all" },
-  { label: "Web", value: "web" },
-  { label: "Mobile", value: "mobile" },
-];
+function filters(t: Dictionary): { label: string; value: Filter }[] {
+  return [
+    { label: t.projects.filterAll, value: "all" },
+    { label: t.projects.sectionWeb, value: "web" },
+    { label: t.projects.sectionMobile, value: "mobile" },
+  ];
+}
 
-const VIEW_MODES: {
+function viewModes(t: Dictionary): {
   icon: React.ElementType;
   value: ViewMode;
   label: string;
-}[] = [
-  { icon: LayoutGrid, value: "grid", label: "Grid" },
-  { icon: List, value: "list", label: "List" },
-  { icon: AlignJustify, value: "detail", label: "Detail" },
-];
+}[] {
+  return [
+    { icon: LayoutGrid, value: "grid", label: t.projects.viewGrid },
+    { icon: List, value: "list", label: t.projects.viewList },
+    { icon: AlignJustify, value: "detail", label: t.projects.viewDetail },
+  ];
+}
 
 // ─── Card variants ────────────────────────────────────────────────────────────
 
 function ProjectCardGrid({ project }: { project: Project }) {
+  const { locale, t } = useLocale();
+  const title = projectCardTitle(project, locale);
   const isMobile = project.category === "mobile";
   return (
     <Link
@@ -52,19 +63,20 @@ function ProjectCardGrid({ project }: { project: Project }) {
         className={`relative w-full overflow-hidden bg-gray-100 ${isMobile ? "aspect-9/16" : "aspect-video"}`}>
         <img
           src={project.card.coverCard}
-          alt={project.card.title}
+          alt={title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h2 className="font-sans text-base font-semibold text-gray-1000">
-          {project.card.title}
+          {title}
         </h2>
+        <EngagementBadge engagement={project.engagement} className="mt-2" />
         <p className="mt-2 flex-1 text-sm leading-6 text-gray-900">
-          {project.card.shortDesc}
+          {projectShortDesc(project, locale)}
         </p>
         <div className="mt-4 flex items-center gap-1 font-sans text-xs font-medium text-blue-700">
-          View project
+          {t.projects.viewProject}
           <ArrowRight
             className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
             strokeWidth={2}
@@ -76,6 +88,8 @@ function ProjectCardGrid({ project }: { project: Project }) {
 }
 
 function ProjectCardList({ project }: { project: Project }) {
+  const { locale } = useLocale();
+  const title = projectCardTitle(project, locale);
   const isMobile = project.category === "mobile";
   return (
     <Link
@@ -85,18 +99,19 @@ function ProjectCardList({ project }: { project: Project }) {
         className={`shrink-0 overflow-hidden rounded-sm border border-gray-alpha-300 bg-gray-100 ${isMobile ? "h-16 w-9" : "h-12 w-20"}`}>
         <img
           src={project.card.coverCard}
-          alt={project.card.title}
+          alt={title}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
         />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="truncate font-sans text-sm font-semibold text-gray-1000">
-            {project.card.title}
+            {title}
           </span>
+          <EngagementBadge engagement={project.engagement} />
         </div>
         <p className="mt-0.5 truncate text-xs text-gray-800">
-          {project.card.shortDesc}
+          {projectShortDesc(project, locale)}
         </p>
       </div>
       <ArrowRight
@@ -108,6 +123,8 @@ function ProjectCardList({ project }: { project: Project }) {
 }
 
 function ProjectCardDetail({ project }: { project: Project }) {
+  const { locale, t } = useLocale();
+  const title = projectCardTitle(project, locale);
   const isMobile = project.category === "mobile";
   return (
     <Link
@@ -117,7 +134,7 @@ function ProjectCardDetail({ project }: { project: Project }) {
         className={`shrink-0 overflow-hidden rounded-sm border border-gray-alpha-300 bg-gray-100 ${isMobile ? "h-40 w-22.5" : "h-32 w-52"}`}>
         <img
           src={project.card.coverCard}
-          alt={project.card.title}
+          alt={title}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </div>
@@ -125,23 +142,24 @@ function ProjectCardDetail({ project }: { project: Project }) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="font-sans text-base font-semibold text-gray-1000">
-              {project.card.title}
+              {title}
             </h2>
+            <EngagementBadge engagement={project.engagement} />
           </div>
           <p className="mt-2 text-sm leading-6 text-gray-900">
-            {project.card.shortDesc}
+            {projectShortDesc(project, locale)}
           </p>
         </div>
         <div className="mt-4 flex items-center justify-between">
           <div className="flex items-center gap-3 text-xs text-gray-700">
             <span className="capitalize">{project.category}</span>
             {project.details.demo?.href && (
-              <span className="text-green-700">Live demo</span>
+              <span className="text-green-700">{t.projects.liveDemo}</span>
             )}
-            {project.details.repo?.href && <span>Repo available</span>}
+            {project.details.repo?.href && <span>{t.projects.repoAvailable}</span>}
           </div>
           <div className="flex items-center gap-1 font-sans text-xs font-medium text-blue-700">
-            View project
+            {t.projects.viewProject}
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
               strokeWidth={2}
@@ -199,18 +217,21 @@ function SkeletonCard({ viewMode }: { viewMode: ViewMode }) {
 
 function Section({
   eyebrow,
+  category,
   icon: Icon,
   projects,
   viewMode,
   isSkeleton = false,
 }: {
   eyebrow: string;
+  category: ProjectCategory;
   icon: React.ElementType;
   projects: Project[];
   viewMode: ViewMode;
   isSkeleton?: boolean;
 }) {
-  const isMobileSection = eyebrow === "Mobile";
+  const { t } = useLocale();
+  const isMobileSection = category === "mobile";
   const gridClass =
     viewMode === "grid"
       ? isMobileSection
@@ -230,8 +251,8 @@ function Section({
         <div className="h-px flex-1 bg-gray-alpha-300" />
         <span className="font-mono text-[10px] tabular-nums text-gray-600">
           {isSkeleton
-            ? "loading..."
-            : `${String(projects.length).padStart(2, "0")} projects`}
+            ? t.projects.loading
+            : `${String(projects.length).padStart(2, "0")} ${t.projects.countSuffix}`}
         </span>
       </div>
       <div className={gridClass}>
@@ -257,6 +278,7 @@ function Section({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export function Projects() {
+  const { t } = useLocale();
   const [activeFilter, setActiveFilter] = useState<Filter>("all");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [projects, setProjects] = useState<Project[]>([]);
@@ -284,8 +306,8 @@ export function Projects() {
   return (
     <section className="mx-auto max-w-300 px-6 py-20 sm:py-28">
       <Title
-        title="Projects"
-        description="Kumpulan proyek yang pernah dikerjakan Rendy — dari web app, API, sampai aplikasi mobile React Native."
+        title={t.meta.projectsTitle}
+        description={t.meta.projectsDescription}
         path="/projects"
       />
       <motion.div
@@ -296,7 +318,7 @@ export function Projects() {
         className="flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-blue-700" />
         <span className="font-sans text-xs font-medium uppercase tracking-wide text-gray-900">
-          Projects
+          {t.projects.eyebrow}
         </span>
       </motion.div>
 
@@ -311,11 +333,11 @@ export function Projects() {
         }}
         className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-3xl font-semibold tracking-[-1.28px] text-gray-1000 sm:text-4xl sm:tracking-[-2.4px]">
-          Things I've built.
+          {t.projects.heading}
         </h1>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1 rounded-sm border border-gray-alpha-400 bg-background-200 p-1">
-            {FILTERS.map((f) => (
+            {filters(t).map((f) => (
               <button
                 key={f.value}
                 onClick={() => setActiveFilter(f.value)}
@@ -329,7 +351,7 @@ export function Projects() {
             ))}
           </div>
           <div className="flex items-center gap-1 rounded-sm border border-gray-alpha-400 bg-background-200 p-1">
-            {VIEW_MODES.map(({ icon: Icon, value, label }) => (
+            {viewModes(t).map(({ icon: Icon, value, label }) => (
               <button
                 key={value}
                 onClick={() => setViewMode(value)}
@@ -358,7 +380,7 @@ export function Projects() {
         className="mt-12">
         {fetchError ? (
           <p className="py-20 text-center text-sm text-gray-700">
-            Failed to load projects. Please try again later.
+            {t.projects.loadError}
           </p>
         ) : (
           <AnimatePresence mode="wait">
@@ -370,7 +392,8 @@ export function Projects() {
               transition={{ duration: 0.2 }}>
               {showWeb && (isLoading || webProjects.length > 0) && (
                 <Section
-                  eyebrow="Web"
+                  eyebrow={t.projects.sectionWeb}
+                  category="web"
                   icon={Globe}
                   projects={webProjects}
                   viewMode={viewMode}
@@ -379,7 +402,8 @@ export function Projects() {
               )}
               {showMobile && (isLoading || mobileProjects.length > 0) && (
                 <Section
-                  eyebrow="Mobile"
+                  eyebrow={t.projects.sectionMobile}
+                  category="mobile"
                   icon={Smartphone}
                   projects={mobileProjects}
                   viewMode={viewMode}

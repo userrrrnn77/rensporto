@@ -2,7 +2,8 @@ import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { CheckCircle, Mail, MessageCircle, Send } from "lucide-react";
-import { SITE_CONFIG, whatsappUrl } from "@/constants";
+import { SITE_CONFIG_BY_LOCALE, whatsappUrl } from "@/constants";
+import { useLocale } from "@/context/LocaleContext";
 import { Title } from "@/components/common/Title";
 
 const fadeUp = {
@@ -13,6 +14,7 @@ const fadeUp = {
 const BASE_URL = import.meta.env.VITE_URL_CORE;
 
 function SuccessState({ onReset }: { onReset: () => void }) {
+  const { t } = useLocale();
   return (
     <motion.div
       key="success"
@@ -27,10 +29,10 @@ function SuccessState({ onReset }: { onReset: () => void }) {
 
       <div>
         <h2 className="font-sans text-base font-semibold text-gray-1000">
-          Pesan terkirim!
+          {t.contact.successHeading}
         </h2>
         <p className="mt-1 text-sm text-gray-700">
-          Terima kasih sudah menghubungi RensDev. Pesan Anda akan dibalas secepatnya.
+          {t.contact.successBody}
         </p>
       </div>
 
@@ -38,13 +40,15 @@ function SuccessState({ onReset }: { onReset: () => void }) {
         type="button"
         onClick={onReset}
         className="font-sans text-xs text-gray-600 underline underline-offset-2 transition-colors hover:text-gray-1000">
-        Kirim pesan lain
+        {t.contact.sendAnother}
       </button>
     </motion.div>
   );
 }
 
 export function Contact() {
+  const { locale, t } = useLocale();
+  const siteConfig = SITE_CONFIG_BY_LOCALE[locale];
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -82,8 +86,8 @@ export function Contact() {
       setStatus("success");
     } else {
       setStatus("idle");
-      toast.error("Gagal mengirim pesan.", {
-        description: "Coba lagi ya.",
+      toast.error(t.contact.errorTitle, {
+        description: t.contact.errorBody,
       });
     }
   }
@@ -91,8 +95,8 @@ export function Contact() {
   return (
     <section className="mx-auto max-w-300 px-6 py-20 sm:py-28">
       <Title
-        title="Kontak"
-        description="Hubungi RensDev untuk konsultasi website, dashboard CMS, atau sistem operasional usaha Anda."
+        title={t.meta.contactTitle}
+        description={t.meta.contactDescription}
         path="/contact"
       />
       <motion.div
@@ -103,7 +107,7 @@ export function Contact() {
         className="flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-blue-700" />
         <span className="font-sans text-xs font-medium uppercase tracking-wide text-gray-900">
-          Kontak
+          {t.contact.eyebrow}
         </span>
       </motion.div>
 
@@ -119,7 +123,7 @@ export function Contact() {
               ease: [0.175, 0.885, 0.32, 1.1],
             }}
             className="text-3xl font-semibold tracking-[-1.28px] text-gray-1000 sm:text-4xl sm:tracking-[-2.4px]">
-            Ceritakan kebutuhan Anda.
+            {t.contact.heading}
           </motion.h1>
           <motion.p
             initial="hidden"
@@ -131,8 +135,7 @@ export function Contact() {
               ease: [0.175, 0.885, 0.32, 1.1],
             }}
             className="mt-3 text-base text-gray-900">
-            Cara tercepat adalah lewat WhatsApp. Kalau lebih nyaman lewat
-            form, isi di bawah ini dan pesan Anda akan masuk ke email kami.
+            {t.contact.intro}
           </motion.p>
 
           {/* Form ↔ Success swap */}
@@ -155,20 +158,20 @@ export function Contact() {
                   <input
                     type="text"
                     name="name"
-                    placeholder="Nama Anda"
+                    placeholder={t.contact.namePlaceholder}
                     required
                     className="w-full rounded-sm border border-gray-alpha-400 bg-background-100 px-3 py-2.5 font-sans text-sm text-gray-1000 outline-none focus-visible:border-blue-700"
                   />
                   <input
                     type="email"
                     name="email"
-                    placeholder="Email Anda"
+                    placeholder={t.contact.emailPlaceholder}
                     required
                     className="w-full rounded-sm border border-gray-alpha-400 bg-background-100 px-3 py-2.5 font-sans text-sm text-gray-1000 outline-none focus-visible:border-blue-700"
                   />
                   <textarea
                     name="message"
-                    placeholder="Ceritakan kebutuhan atau masalah operasional Anda"
+                    placeholder={t.contact.messagePlaceholder}
                     required
                     rows={5}
                     className="w-full resize-none rounded-sm border border-gray-alpha-400 bg-background-100 px-3 py-2.5 font-sans text-sm text-gray-1000 outline-none focus-visible:border-blue-700"
@@ -180,7 +183,7 @@ export function Contact() {
                       disabled={status === "sending"}
                       className="flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-sm bg-gray-1000 px-4 font-sans text-sm font-medium text-background-100 transition-opacity hover:opacity-85 disabled:opacity-60">
                       <Send className="h-3.5 w-3.5" strokeWidth={2} />
-                      {status === "sending" ? "Mengirim..." : "Kirim pesan"}
+                      {status === "sending" ? t.contact.sending : t.contact.send}
                     </button>
                   </div>
                 </motion.form>
@@ -198,16 +201,15 @@ export function Contact() {
               WhatsApp
             </h2>
             <p className="mt-2 text-sm leading-6 text-gray-900">
-              Jalur tercepat untuk konsultasi awal. Ceritakan kebutuhan Anda,
-              kami bantu petakan langkah berikutnya.
+              {t.contact.whatsappCardBody}
             </p>
             <a
-              href={whatsappUrl()}
+              href={whatsappUrl(t.common.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 flex h-10 w-fit items-center gap-1.5 rounded-sm bg-gray-1000 px-4 font-sans text-sm font-medium text-background-100 transition-opacity hover:opacity-85">
               <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
-              Chat WhatsApp
+              {t.contact.whatsappCta}
             </a>
           </div>
 
@@ -219,12 +221,12 @@ export function Contact() {
               Email
             </h2>
             <p className="mt-2 text-sm leading-6 text-gray-900">
-              Untuk kebutuhan yang ingin Anda tuliskan lebih panjang dan rapi.
+              {t.contact.emailCardBody}
             </p>
             <a
-              href={`mailto:${SITE_CONFIG.email}`}
+              href={`mailto:${siteConfig.email}`}
               className="mt-3 inline-block font-sans text-sm font-medium text-blue-700 hover:underline">
-              {SITE_CONFIG.email}
+              {siteConfig.email}
             </a>
           </div>
         </div>

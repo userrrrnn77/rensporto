@@ -4,7 +4,14 @@ import { ArrowLeft, ExternalLink, Download } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { projectsApi, type Project } from "@/lib/api/projects";
+import {
+  projectDescription,
+  projectDetailTitle,
+  projectsApi,
+  type Project,
+} from "@/lib/api/projects";
+import { useLocale } from "@/context/LocaleContext";
+import { EngagementBadge } from "@/components/projects/EngagementBadge";
 import * as SiIcons from "react-icons/si";
 import type { IconType } from "react-icons";
 import { Title } from "@/components/common/Title";
@@ -103,6 +110,7 @@ function DetailSkeleton() {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export function ProjectDetail() {
+  const { locale, t } = useLocale();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [project, setProject] = useState<Project | null>(null);
@@ -133,25 +141,27 @@ export function ProjectDetail() {
   if (notFound || !project) {
     return (
       <section className="mx-auto flex max-w-300 flex-col items-center px-6 py-40 text-center">
-        <p className="text-base text-gray-900">Project not found.</p>
+        <p className="text-base text-gray-900">{t.detail.notFound}</p>
         <Link
           to="/projects"
           className="mt-6 flex items-center gap-1.5 font-sans text-sm font-medium text-blue-700 hover:underline">
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to projects
+          {t.detail.backToProjects}
         </Link>
       </section>
     );
   }
 
   const { details, category } = project;
+  const detailTitle = projectDetailTitle(project, locale);
+  const description = projectDescription(project, locale);
   const isMobile = category === "mobile";
   const relatedProjects = getRelatedProjects(allProjects, project);
 
   function handleDemoClick() {
     if (!details.demo?.href) {
-      toast("Demo is not publicly available for this project.", {
-        description: "This is a private internal tool.",
+      toast(t.detail.demoUnavailableTitle, {
+        description: t.detail.demoUnavailableBody,
       });
       return;
     }
@@ -161,8 +171,8 @@ export function ProjectDetail() {
   return (
     <section className="mx-auto max-w-300 px-6 py-20 sm:py-28">
       <Title
-        title={details.title}
-        description={details.description.slice(0, 155)}
+        title={detailTitle}
+        description={description.slice(0, 155)}
         path={`/projects/${slug}`}
       />
 
@@ -176,7 +186,7 @@ export function ProjectDetail() {
           onClick={() => navigate(-1)}
           className="flex items-center gap-1.5 font-sans text-xs font-medium text-gray-800 transition-colors hover:text-gray-1000">
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back
+          {t.detail.back}
         </button>
       </motion.div>
 
@@ -194,11 +204,12 @@ export function ProjectDetail() {
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-blue-700" />
           <span className="font-sans text-xs font-medium uppercase tracking-wide text-gray-900">
-            Projects
+            {t.detail.eyebrow}
           </span>
+          <EngagementBadge engagement={project.engagement} />
         </div>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-1.28px] text-gray-1000 sm:text-4xl sm:tracking-[-2.4px]">
-          {details.title}
+          {detailTitle}
         </h1>
       </motion.div>
 
@@ -227,7 +238,7 @@ export function ProjectDetail() {
                     }`}>
                     <img
                       src={img}
-                      alt={`${details.title} screen ${i + 1}`}
+                      alt={`${detailTitle} ${t.detail.screenAlt} ${i + 1}`}
                       className="h-full w-full object-cover"
                     />
                   </button>
@@ -238,7 +249,7 @@ export function ProjectDetail() {
                 <div className="overflow-hidden rounded-md border border-gray-alpha-400 bg-gray-100">
                   <img
                     src={details.images[activeImage]}
-                    alt={`${details.title} screenshot ${activeImage + 1}`}
+                    alt={`${detailTitle} ${t.detail.screenshotAlt} ${activeImage + 1}`}
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -255,7 +266,7 @@ export function ProjectDetail() {
                         }`}>
                         <img
                           src={img}
-                          alt={`Thumbnail ${i + 1}`}
+                          alt={`${t.detail.thumbnailAlt} ${i + 1}`}
                           className="h-full w-full object-cover"
                         />
                       </button>
@@ -277,10 +288,10 @@ export function ProjectDetail() {
             }}
             className="mt-10 border-t border-gray-alpha-400 pt-10">
             <h2 className="font-sans text-sm font-medium uppercase tracking-wide text-gray-800">
-              About this project
+              {t.detail.aboutHeading}
             </h2>
             <p className="mt-4 text-base leading-7 text-gray-900 sm:text-lg sm:leading-8">
-              {details.description}
+              {description}
             </p>
           </motion.div>
 
@@ -297,7 +308,7 @@ export function ProjectDetail() {
             {details.techStack && details.techStack.length > 0 ? (
               <div>
                 <h2 className="font-sans text-sm font-medium uppercase tracking-wide text-gray-800">
-                  Tech stack
+                  {t.detail.techStack}
                 </h2>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {details.techStack.map((tech, i) => {
@@ -324,14 +335,14 @@ export function ProjectDetail() {
                   onClick={handleDemoClick}
                   className="flex h-9 items-center gap-1.5 rounded-sm bg-gray-1000 px-4 font-sans text-sm font-medium text-background-100 transition-opacity hover:opacity-85">
                   <Download className="h-3.5 w-3.5" strokeWidth={2} />
-                  {details.demo?.href ? "Download APK" : "Not available"}
+                  {details.demo?.href ? t.detail.downloadApk : t.detail.notAvailable}
                 </button>
               ) : (
                 <button
                   onClick={handleDemoClick}
                   className="flex h-9 items-center gap-1.5 rounded-sm bg-gray-1000 px-4 font-sans text-sm font-medium text-background-100 transition-opacity hover:opacity-85">
                   <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} />
-                  {details.demo?.href ? "Live demo" : "No demo"}
+                  {details.demo?.href ? t.detail.liveDemo : t.detail.noDemo}
                 </button>
               )}
               {details.repo?.href && (
@@ -341,7 +352,7 @@ export function ProjectDetail() {
                   rel="noopener noreferrer"
                   className="flex h-9 items-center gap-1.5 rounded-sm border border-gray-alpha-400 bg-background-100 px-4 font-sans text-sm font-medium text-gray-1000 transition-colors hover:bg-gray-100">
                   <FaGithub className="h-3.5 w-3.5" />
-                  Repository
+                  {t.detail.repository}
                 </a>
               )}
             </div>

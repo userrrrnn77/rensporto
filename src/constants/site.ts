@@ -1,5 +1,6 @@
-// TODO: ganti dengan nomor WhatsApp RensDev yang sebenarnya sebelum deploy.
-// Format internasional tanpa "+" dan tanpa spasi, contoh: "6281234567890".
+import type { Locale, Widen } from "@/i18n/locale";
+
+// Nomor WhatsApp RensDev. Format internasional tanpa "+" dan tanpa spasi.
 export const WHATSAPP_NUMBER = "6289647300193";
 
 export function whatsappUrl(
@@ -8,7 +9,7 @@ export function whatsappUrl(
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-export const SITE_CONFIG = {
+const SITE_CONFIG_ID = {
   name: "RensDev",
   initials: "RensDev",
   role: "Jasa Pembuatan Website & Sistem",
@@ -21,3 +22,24 @@ export const SITE_CONFIG = {
   resumeUrl: "",
   domain: "https://rensdev.my.id",
 } as const;
+
+export type SiteConfig = Widen<typeof SITE_CONFIG_ID>;
+
+const SITE_CONFIG_EN = {
+  name: "RensDev",
+  initials: "RensDev",
+  role: "Website & Systems Development",
+  tagline:
+    "Websites, dashboards, and operational systems for small businesses and multi-branch operations.",
+  description:
+    "RensDev helps small businesses and multi-branch operations replace manual processes with websites, dashboards, and systems that are easy to use.",
+  location: "Semarang, Indonesia",
+  email: "rendyharvest@gmail.com",
+  resumeUrl: "",
+  domain: "https://rensdev.my.id",
+} satisfies SiteConfig;
+
+export const SITE_CONFIG_BY_LOCALE: Record<Locale, SiteConfig> = {
+  id: SITE_CONFIG_ID,
+  en: SITE_CONFIG_EN,
+};

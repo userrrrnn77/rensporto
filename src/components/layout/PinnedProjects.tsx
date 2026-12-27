@@ -1,9 +1,18 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { projectsApi, type Project } from "@/lib/api/projects";
+import {
+  projectCardTitle,
+  projectShortDesc,
+  projectsApi,
+  type Project,
+} from "@/lib/api/projects";
+import { useLocale } from "@/context/LocaleContext";
+import { EngagementBadge } from "@/components/projects/EngagementBadge";
 
 function PinnedProjectCard({ project }: { project: Project }) {
+  const { locale } = useLocale();
+  const title = projectCardTitle(project, locale);
   return (
     <Link
       to={`/projects/${project.slug}`}
@@ -11,18 +20,19 @@ function PinnedProjectCard({ project }: { project: Project }) {
       <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-sm border border-gray-alpha-300 bg-gray-100 sm:h-18 sm:w-28">
         <img
           src={project.card.coverCard}
-          alt={project.card.title}
+          alt={title}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
         />
       </div>
 
       <div className="min-w-0 flex-1">
         <h3 className="truncate font-sans text-sm font-semibold text-gray-1000">
-          {project.card.title}
+          {title}
         </h3>
         <p className="mt-1 line-clamp-2 text-xs leading-5 text-gray-800">
-          {project.card.shortDesc}
+          {projectShortDesc(project, locale)}
         </p>
+        <EngagementBadge engagement={project.engagement} className="mt-1.5" />
       </div>
 
       <ArrowRight
@@ -46,6 +56,7 @@ function PinnedProjectSkeleton() {
 }
 
 export function PinnedProjects() {
+  const { t } = useLocale();
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
@@ -66,16 +77,16 @@ export function PinnedProjects() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-semibold tracking-[-0.96px] text-gray-1000">
-              Hasil kerja & produk
+              {t.pinned.heading}
             </h2>
             <p className="mt-3 max-w-120 text-sm text-gray-900">
-              Website, sistem, dan produk yang sudah berjalan — silakan dilihat lebih dekat.
+              {t.pinned.intro}
             </p>
           </div>
           <Link
             to="/projects"
             className="flex items-center gap-1.5 font-sans text-xs font-medium text-gray-800 transition-colors hover:text-gray-1000">
-            Lihat semua proyek
+            {t.pinned.viewAll}
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
           </Link>
         </div>
@@ -83,7 +94,7 @@ export function PinnedProjects() {
         <div className="mt-12">
           {fetchError ? (
             <p className="py-12 text-center text-sm text-gray-700">
-              Proyek gagal dimuat. Silakan coba lagi nanti.
+              {t.pinned.loadError}
             </p>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
