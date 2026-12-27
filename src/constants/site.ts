@@ -18,7 +18,7 @@ const SITE_CONFIG_ID = {
   description:
     "RensDev membantu UMKM dan usaha multi-cabang merapikan operasional manual menjadi website, dashboard, dan sistem yang mudah dipakai.",
   location: "Semarang, Indonesia",
-  email: "rendyharvest@gmail.com",
+  email: "developer@rensdev.my.id",
   resumeUrl: "",
   domain: "https://rensdev.my.id",
 } as const;
@@ -34,7 +34,7 @@ const SITE_CONFIG_EN = {
   description:
     "RensDev helps small businesses and multi-branch operations replace manual processes with websites, dashboards, and systems that are easy to use.",
   location: "Semarang, Indonesia",
-  email: "rendyharvest@gmail.com",
+  email: "developer@rensdev.my.id",
   resumeUrl: "",
   domain: "https://rensdev.my.id",
 } satisfies SiteConfig;

@@ -28,7 +28,7 @@ const SOCIAL_LINKS: SocialLink[] = [
   {
     platform: "email",
     label: "Email",
-    href: "mailto:rendyharvest@gmail.com",
+    href: "mailto:developer@rensdev.my.id",
   },
 ];
 
