@@ -1,7 +1,7 @@
 import type { Locale, Widen } from "@/i18n/locale";
 
 // Nomor WhatsApp RensDev. Format internasional tanpa "+" dan tanpa spasi.
-export const WHATSAPP_NUMBER = "6289647300193";
+export const WHATSAPP_NUMBER = "6281460353320";
 
 export function whatsappUrl(
   message = "Halo RensDev, saya ingin konsultasi tentang kebutuhan website/sistem untuk usaha saya.",
