@@ -1,7 +1,14 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { HERO_CONTENT, HERO_HIGHLIGHTS, STACK_FEATURES } from "@/constants";
+import { MessageCircle } from "lucide-react";
+import {
+  HERO_CONTENT,
+  HERO_HIGHLIGHTS,
+  SERVICES,
+  WORK_PROCESS,
+  whatsappUrl,
+} from "@/constants";
 import { FEATURE_ICONS } from "@/lib/feature-icons";
 import { PinnedProjects } from "@/components/layout/PinnedProjects";
 import { Title } from "@/components/common/Title";
@@ -12,9 +19,22 @@ const fadeUp = {
 };
 
 export function Home() {
+  useEffect(() => {
+    if (window.location.hash === "#layanan") {
+      document
+        .getElementById("layanan")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
+
   return (
     <>
-      <Title title="Rendy(Bre) — Full-Stack Developer" raw path="/" />
+      <Title
+        title="RensDev — Jasa Pembuatan Website & Sistem"
+        description="RensDev membuat website dengan dashboard CMS dan sistem operasional untuk UMKM serta usaha multi-cabang."
+        raw
+        path="/"
+      />
       <section className="relative overflow-hidden">
         <div className="bg-grid-fade absolute inset-0" aria-hidden="true" />
 
@@ -67,12 +87,14 @@ export function Home() {
               ease: [0.175, 0.885, 0.32, 1.1],
             }}
             className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              to={HERO_CONTENT.primaryCta.href}
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex h-10 items-center gap-1.5 rounded-sm bg-gray-1000 px-4 font-sans text-sm font-medium text-background-100 transition-opacity hover:opacity-85">
+              <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
               {HERO_CONTENT.primaryCta.label}
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
-            </Link>
+            </a>
             <Link
               to={HERO_CONTENT.secondaryCta.href}
               className="flex h-10 items-center rounded-sm border border-gray-alpha-400 bg-background-100 px-4 font-sans text-sm font-medium text-gray-1000 transition-colors hover:bg-gray-100">
@@ -89,7 +111,7 @@ export function Home() {
               delay: 0.2,
               ease: [0.175, 0.885, 0.32, 1.1],
             }}
-            className="mt-16 flex flex-wrap justify-center w-full max-w-140 divide-x divide-gray-alpha-400 border-t border-gray-alpha-400 pt-8">
+            className="mt-16 grid w-full max-w-160 grid-cols-1 gap-6 border-t border-gray-alpha-400 pt-8 sm:grid-cols-3">
             {HERO_HIGHLIGHTS.map((item) => (
               <div key={item.label} className="flex flex-col gap-1 px-2">
                 <dt className="text-xs text-gray-800">{item.label}</dt>
@@ -102,31 +124,31 @@ export function Home() {
         </div>
       </section>
 
-      <section className="border-t border-gray-alpha-200">
+      <section id="layanan" className="scroll-mt-16 border-t border-gray-alpha-200">
         <div className="mx-auto max-w-300 px-6 py-20">
           <h2 className="text-center text-2xl font-semibold tracking-[-0.96px] text-gray-1000">
-            One stack, every screen.
+            Layanan
           </h2>
-          <p className="mx-auto mt-3 max-w-120 text-center text-sm text-gray-900">
-            The same product, built consistently from the server to the browser
-            to the device in your pocket.
+          <p className="mx-auto mt-3 max-w-140 text-center text-sm leading-6 text-gray-900">
+            Mulai dari website usaha sampai sistem yang menggantikan rekap
+            manual — dipilih sesuai masalah yang sedang Anda hadapi.
           </p>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-3">
-            {STACK_FEATURES.map((feature) => {
-              const Icon = FEATURE_ICONS[feature.icon];
+            {SERVICES.map((service) => {
+              const Icon = FEATURE_ICONS[service.icon];
               return (
                 <div
-                  key={feature.title}
-                  className="rounded-md border border-gray-alpha-400 bg-background-200 p-6 shadow-raised ">
+                  key={service.title}
+                  className="rounded-md border border-gray-alpha-400 bg-background-200 p-6 shadow-raised">
                   <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-blue-100 text-blue-700">
                     <Icon className="h-4.5 w-4.5" strokeWidth={1.75} />
                   </div>
                   <h3 className="mt-4 font-sans text-base font-semibold text-gray-1000">
-                    {feature.title}
+                    {service.title}
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-gray-900">
-                    {feature.description}
+                    {service.description}
                   </p>
                 </div>
               );
@@ -134,6 +156,37 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <section className="border-t border-gray-alpha-200">
+        <div className="mx-auto max-w-300 px-6 py-20">
+          <h2 className="text-center text-2xl font-semibold tracking-[-0.96px] text-gray-1000">
+            Cara kerja
+          </h2>
+          <p className="mx-auto mt-3 max-w-140 text-center text-sm leading-6 text-gray-900">
+            Jelas sejak awal, terlihat di setiap tahap, dan mudah dilanjutkan
+            sendiri setelah serah terima.
+          </p>
+
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {WORK_PROCESS.map((step, index) => (
+              <li
+                key={step.title}
+                className="rounded-md border border-gray-alpha-400 bg-background-200 p-6 shadow-raised">
+                <span className="font-mono text-xs text-blue-700">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 font-sans text-base font-semibold text-gray-1000">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-gray-900">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <PinnedProjects />
     </>
   );

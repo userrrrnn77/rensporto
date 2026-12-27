@@ -66,16 +66,16 @@ export function PinnedProjects() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-semibold tracking-[-0.96px] text-gray-1000">
-              Pinned projects.
+              Hasil kerja & produk
             </h2>
             <p className="mt-3 max-w-120 text-sm text-gray-900">
-              A few things worth a closer look.
+              Website, sistem, dan produk yang sudah berjalan — silakan dilihat lebih dekat.
             </p>
           </div>
           <Link
             to="/projects"
             className="flex items-center gap-1.5 font-sans text-xs font-medium text-gray-800 transition-colors hover:text-gray-1000">
-            View all projects
+            Lihat semua proyek
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
           </Link>
         </div>
@@ -83,7 +83,7 @@ export function PinnedProjects() {
         <div className="mt-12">
           {fetchError ? (
             <p className="py-12 text-center text-sm text-gray-700">
-              Failed to load projects. Please try again later.
+              Proyek gagal dimuat. Silakan coba lagi nanti.
             </p>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">

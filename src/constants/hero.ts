@@ -4,23 +4,21 @@ export type HeroHighlight = {
 };
 
 export const HERO_CONTENT = {
-  eyebrow: "Available for new projects",
-  heading: "I build products end to end.",
+  eyebrow: "RensDev — jasa pembuatan website & sistem",
+  heading: "Operasional usaha masih manual? Kami rapikan jadi sistem.",
   subheading:
-    "Full-stack developer focused on Express & Next.js APIs and React web apps, deployed on Vercel — with React Native (Expo) for when a project needs to live on a phone.",
+    "RensDev membuat website dengan dashboard CMS dan sistem operasional untuk UMKM serta usaha multi-cabang — supaya data, absensi, dan rekap tidak lagi tersebar di chat dan spreadsheet.",
   primaryCta: {
-    label: "View Projects",
-    href: "/projects",
+    label: "Konsultasi via WhatsApp",
   },
   secondaryCta: {
-    label: "Get in Touch",
-    href: "/contact",
+    label: "Lihat hasil kerja",
+    href: "/projects",
   },
 } as const;
 
 export const HERO_HIGHLIGHTS: HeroHighlight[] = [
-  { label: "Web", value: "React · Next.js" },
-  { label: "API", value: "Express · Next.js" },
-  { label: "Mobile", value: "React Native · Expo" },
-  { label: "Deploy", value: "Vercel · EAS" },
+  { label: "Sistem multi-cabang", value: "Berjalan sejak 2026" },
+  { label: "Website + CMS", value: "Dashboard admin" },
+  { label: "Produk sendiri", value: "Live & dipakai publik" },
 ];

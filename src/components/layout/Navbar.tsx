@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink as RouterNavLink } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { NAV_LINKS, SITE_CONFIG } from "@/constants";
-import { GithubRepo, ThemeToggle } from "@/components/ui/ThemeToggle";
+import { Menu, MessageCircle, X } from "lucide-react";
+import { NAV_LINKS, SITE_CONFIG, whatsappUrl } from "@/constants";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
@@ -38,16 +38,22 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
-          <GithubRepo />
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-9 items-center gap-1.5 rounded-sm bg-gray-1000 px-3 font-sans text-sm font-medium text-background-100 transition-opacity hover:opacity-85">
+            <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+            WhatsApp
+          </a>
         </div>
 
         {/* Mobile controls */}
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
-          <GithubRepo /> 
           <button
             type="button"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((open) => !open)}
             className="flex h-9 w-9 items-center justify-center rounded-sm text-gray-1000 hover:bg-gray-100">
@@ -78,6 +84,17 @@ export function Navbar() {
               </RouterNavLink>
             </li>
           ))}
+          <li>
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex items-center gap-2 rounded-sm px-2 py-3 font-sans text-sm font-medium text-gray-1000">
+              <MessageCircle className="h-4 w-4" strokeWidth={2} />
+              Konsultasi via WhatsApp
+            </a>
+          </li>
         </ul>
       )}
     </header>

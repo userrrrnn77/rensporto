@@ -7,10 +7,6 @@ import {
   SKILL_CATEGORIES,
 } from "@/constants";
 import { SKILL_ICONS } from "@/lib/skill-icons";
-import { useGitHubStats } from "@/hooks/useGitHubStats";
-import { AnimatedStat } from "@/components/layout/AnimatedStat";
-import { analyticsApi } from "@/lib/api/analitycs";
-import { useAsync } from "@/hooks/useAsync";
 import { Link } from "react-router-dom";
 import { Title } from "@/components/common/Title";
 
@@ -19,16 +15,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-function formatCommits(n: number): string {
-  if (n >= 1000) return `${(n / 1000).toFixed(1)}K+`;
-  return `${n}+`;
-}
-
 export function About() {
-  const { repos, commits, loading, error } = useGitHubStats();
-
-  const analytics = useAsync(() => analyticsApi.stats(), []);
-
   const scrollRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: scrollRef,
@@ -37,29 +24,11 @@ export function About() {
 
   const cardY = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
-  const stats = [
-    {
-      label: "Projects shipped",
-      rawValue: loading ? 0 : repos,
-      suffix: "+",
-    },
-    {
-      label: "Views Web",
-      rawValue: analytics.data?.totalViews ?? 0,
-      suffix: "",
-    },
-    {
-      label: "Commits this year",
-      rawValue: loading ? 0 : commits,
-      formatter: formatCommits,
-    },
-  ];
-
   return (
     <section className="mx-auto max-w-300 px-6 py-20 sm:py-28">
       <Title
-        title="About"
-        description="Kenalan lebih jauh sama Rendy — background, pengalaman, dan tools yang dipakai sehari-hari sebagai full-stack developer."
+        title="Tentang"
+        description="Kenalan dengan Rendy, founder RensDev — jasa pembuatan website dan sistem operasional untuk UMKM dan usaha multi-cabang."
         path="/about"
       />
       <motion.div
@@ -87,30 +56,6 @@ export function About() {
         {ABOUT_CONTENT.heading}
       </motion.h1>
 
-      <motion.dl
-        initial="hidden"
-        animate="visible"
-        variants={fadeUp}
-        transition={{
-          duration: 0.4,
-          delay: 0.08,
-          ease: [0.175, 0.885, 0.32, 1.1],
-        }}
-        className="mt-10 grid max-w-150 grid-cols-3 divide-x divide-gray-alpha-400 border-y border-gray-alpha-400 py-6">
-        {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col gap-1 px-2">
-            <AnimatedStat
-              value={stat.rawValue}
-              suffix={stat.suffix}
-              loading={loading}
-              error={error}
-              formatter={stat.formatter}
-            />
-            <dt className="text-xs text-gray-800">{stat.label}</dt>
-          </div>
-        ))}
-      </motion.dl>
-
       <div
         ref={scrollRef}
         className="mt-12 grid gap-12 lg:grid-cols-[1fr_380px]">
@@ -134,7 +79,7 @@ export function About() {
 
           <div className="mt-20 pt-8">
             <h2 className="font-sans text-sm font-medium uppercase tracking-wide text-gray-800">
-              The journey so far
+              Perjalanan sampai di sini
             </h2>
             <div className="mt-6 space-y-8 pl-6">
               {ABOUT_TIMELINE.map((entry) => (
@@ -237,7 +182,7 @@ export function About() {
         }}
         className="mt-16 rounded-md border border-gray-alpha-400 bg-background-200 p-6">
         <h2 className="font-sans text-sm font-medium uppercase tracking-wide text-gray-800">
-          Fun Facts
+          Prinsip kerja
         </h2>
         <ul className="mt-4 space-y-2">
           {ABOUT_FUN_FACTS.map((fact, index) => (

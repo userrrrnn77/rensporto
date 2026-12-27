@@ -11,16 +11,16 @@ export type FooterColumn = {
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: "Site",
+    title: "RensDev",
     links: [
-      { label: "Home", href: "/" },
-      { label: "About", href: "/about" },
-      { label: "Projects", href: "/projects" },
-      { label: "Contact", href: "/contact" },
+      { label: "Layanan", href: "/#layanan" },
+      { label: "Proyek", href: "/projects" },
+      { label: "Tentang", href: "/about" },
+      { label: "Kontak", href: "/contact" },
     ],
   },
   {
-    title: "Connect",
+    title: "Terhubung",
     links: [
       {
         label: "GitHub",
@@ -40,16 +40,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Other",
+    title: "Lokasi",
     links: [
       {
         label: "Semarang, Indonesia",
         href: "https://maps.app.goo.gl/R7bJsTRRDBAsVo978",
-        external: true,
-      },
-      {
-        label: "Design",
-        href: "/design.md",
         external: true,
       },
     ],
@@ -57,4 +52,4 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 ];
 
 export const FOOTER_NOTE =
-  "Built with React, and a lot of coffee. - Added more bugs to fix later.";
+  "RensDev — website dan sistem untuk operasional yang lebih rapi.";

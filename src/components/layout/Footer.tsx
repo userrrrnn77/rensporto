@@ -76,7 +76,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-gray-alpha-400 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-gray-800">
-            © {year} {SITE_CONFIG.name}. All rights reserved.
+            © {year} {SITE_CONFIG.name}.
           </p>
           <p className="text-xs text-gray-800">{FOOTER_NOTE}</p>
         </div>

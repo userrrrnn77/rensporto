@@ -4,8 +4,8 @@ export type NavLink = {
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Contact", href: "/contact" },
+  { label: "Layanan", href: "/#layanan" },
+  { label: "Proyek", href: "/projects" },
+  { label: "Tentang", href: "/about" },
+  { label: "Kontak", href: "/contact" },
 ];

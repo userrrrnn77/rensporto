@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
-import { CheckCircle, Send } from "lucide-react";
-import { CommentSection } from "@/components/layout/CommentSection";
+import { CheckCircle, Mail, MessageCircle, Send } from "lucide-react";
+import { SITE_CONFIG, whatsappUrl } from "@/constants";
 import { Title } from "@/components/common/Title";
 
 const fadeUp = {
@@ -27,10 +27,10 @@ function SuccessState({ onReset }: { onReset: () => void }) {
 
       <div>
         <h2 className="font-sans text-base font-semibold text-gray-1000">
-          Message sent!
+          Pesan terkirim!
         </h2>
         <p className="mt-1 text-sm text-gray-700">
-          Thanks for reaching out—I'll get back to you as soon as possible.
+          Terima kasih sudah menghubungi RensDev. Pesan Anda akan dibalas secepatnya.
         </p>
       </div>
 
@@ -38,7 +38,7 @@ function SuccessState({ onReset }: { onReset: () => void }) {
         type="button"
         onClick={onReset}
         className="font-sans text-xs text-gray-600 underline underline-offset-2 transition-colors hover:text-gray-1000">
-        Send another message
+        Kirim pesan lain
       </button>
     </motion.div>
   );
@@ -91,8 +91,8 @@ export function Contact() {
   return (
     <section className="mx-auto max-w-300 px-6 py-20 sm:py-28">
       <Title
-        title="Contact"
-        description="Mau kolaborasi atau ada proyek yang butuh dikerjain? Hubungi Rendy lewat form atau media sosial."
+        title="Kontak"
+        description="Hubungi RensDev untuk konsultasi website, dashboard CMS, atau sistem operasional usaha Anda."
         path="/contact"
       />
       <motion.div
@@ -103,7 +103,7 @@ export function Contact() {
         className="flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-blue-700" />
         <span className="font-sans text-xs font-medium uppercase tracking-wide text-gray-900">
-          Contact
+          Kontak
         </span>
       </motion.div>
 
@@ -119,7 +119,7 @@ export function Contact() {
               ease: [0.175, 0.885, 0.32, 1.1],
             }}
             className="text-3xl font-semibold tracking-[-1.28px] text-gray-1000 sm:text-4xl sm:tracking-[-2.4px]">
-            Let's talk.
+            Ceritakan kebutuhan Anda.
           </motion.h1>
           <motion.p
             initial="hidden"
@@ -131,8 +131,8 @@ export function Contact() {
               ease: [0.175, 0.885, 0.32, 1.1],
             }}
             className="mt-3 text-base text-gray-900">
-            Got a project in mind, or just want to say hi? Send a message and
-            it'll land straight in my inbox.
+            Cara tercepat adalah lewat WhatsApp. Kalau lebih nyaman lewat
+            form, isi di bawah ini dan pesan Anda akan masuk ke email kami.
           </motion.p>
 
           {/* Form ↔ Success swap */}
@@ -155,20 +155,20 @@ export function Contact() {
                   <input
                     type="text"
                     name="name"
-                    placeholder="Your name"
+                    placeholder="Nama Anda"
                     required
                     className="w-full rounded-sm border border-gray-alpha-400 bg-background-100 px-3 py-2.5 font-sans text-sm text-gray-1000 outline-none focus-visible:border-blue-700"
                   />
                   <input
                     type="email"
                     name="email"
-                    placeholder="Your email"
+                    placeholder="Email Anda"
                     required
                     className="w-full rounded-sm border border-gray-alpha-400 bg-background-100 px-3 py-2.5 font-sans text-sm text-gray-1000 outline-none focus-visible:border-blue-700"
                   />
                   <textarea
                     name="message"
-                    placeholder="What's on your mind?"
+                    placeholder="Ceritakan kebutuhan atau masalah operasional Anda"
                     required
                     rows={5}
                     className="w-full resize-none rounded-sm border border-gray-alpha-400 bg-background-100 px-3 py-2.5 font-sans text-sm text-gray-1000 outline-none focus-visible:border-blue-700"
@@ -180,7 +180,7 @@ export function Contact() {
                       disabled={status === "sending"}
                       className="flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-sm bg-gray-1000 px-4 font-sans text-sm font-medium text-background-100 transition-opacity hover:opacity-85 disabled:opacity-60">
                       <Send className="h-3.5 w-3.5" strokeWidth={2} />
-                      {status === "sending" ? "Sending..." : "Send message"}
+                      {status === "sending" ? "Mengirim..." : "Kirim pesan"}
                     </button>
                   </div>
                 </motion.form>
@@ -189,7 +189,45 @@ export function Contact() {
           </div>
         </div>
 
-        <CommentSection />
+        <div className="space-y-4">
+          <div className="rounded-md border border-gray-alpha-400 bg-background-200 p-6 shadow-raised">
+            <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-blue-100 text-blue-700">
+              <MessageCircle className="h-4.5 w-4.5" strokeWidth={1.75} />
+            </div>
+            <h2 className="mt-4 font-sans text-base font-semibold text-gray-1000">
+              WhatsApp
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-gray-900">
+              Jalur tercepat untuk konsultasi awal. Ceritakan kebutuhan Anda,
+              kami bantu petakan langkah berikutnya.
+            </p>
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 flex h-10 w-fit items-center gap-1.5 rounded-sm bg-gray-1000 px-4 font-sans text-sm font-medium text-background-100 transition-opacity hover:opacity-85">
+              <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+              Chat WhatsApp
+            </a>
+          </div>
+
+          <div className="rounded-md border border-gray-alpha-400 bg-background-200 p-6 shadow-raised">
+            <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-blue-100 text-blue-700">
+              <Mail className="h-4.5 w-4.5" strokeWidth={1.75} />
+            </div>
+            <h2 className="mt-4 font-sans text-base font-semibold text-gray-1000">
+              Email
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-gray-900">
+              Untuk kebutuhan yang ingin Anda tuliskan lebih panjang dan rapi.
+            </p>
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="mt-3 inline-block font-sans text-sm font-medium text-blue-700 hover:underline">
+              {SITE_CONFIG.email}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -39,12 +39,12 @@ export type TimelineEntry = {
 };
 
 export const ABOUT_CONTENT = {
-  eyebrow: "About",
-  heading: "Full-stack, by way of curiosity.",
+  eyebrow: "Tentang RensDev",
+  heading: "Halo, saya Rendy — orang di balik RensDev.",
   bio: [
-    "I'm a full-stack developer who lives mostly between the backend and the browser — Express and Next.js APIs underneath, React and Next.js on top, shipped to Vercel. Mongoose and MongoDB handle the data layer more often than not.",
-    "I occasionally step into React Native with Expo and EAS Build when a project needs to live on a phone, but most of my time goes into making an API predictable and a web app feel instant.",
-    "Outside of shipping features, I spend time reading source code, tightening up developer workflows, and figuring out the smallest version of a solution that still does the job well.",
+    "RensDev adalah praktik pengembangan perangkat lunak yang saya jalankan sendiri. Saya membangun website, dashboard, dan sistem operasional untuk UMKM dan usaha yang mulai kewalahan mengurus data secara manual.",
+    "Saya belajar pemrograman secara otodidak dan sampai hari ini masih membangun serta merawat produk sendiri yang dipakai publik. Pengalaman itu yang saya bawa ke setiap proyek: sistem harus benar-benar dipakai, bukan sekadar selesai dibuat.",
+    "Karena dikerjakan langsung oleh saya, Anda selalu berbicara dengan orang yang mengerjakan sistemnya — bukan diteruskan ke tim lain. Ruang lingkup dan biaya disepakati tertulis di awal, dan pengerjaan ditunjukkan bertahap lewat demo.",
   ],
 } as const;
 
@@ -111,32 +111,32 @@ export const ABOUT_STATS: AboutStat[] = [
 export const ABOUT_TIMELINE: TimelineEntry[] = [
   {
     year: "2023",
-    title: "Got curious about how websites work",
+    title: "Mulai penasaran cara website dibuat",
     description:
-      'Started out just wanting to know how a website gets built. Found Dea Afrizal\'s "Belajar di CodeCuy University" playlist on YouTube and learned HTML, CSS, and JavaScript from there — in my 5th semester.',
+      "Berawal dari rasa ingin tahu, saya belajar HTML, CSS, dan JavaScript secara otodidak dari materi terbuka di internet.",
   },
   {
     year: "2024",
-    title: "Moved into React, then hit a wall",
+    title: "Masuk ke React dan pengembangan web modern",
     description:
-      "Followed along with JSMastery and other JS/React tutorials. Felt confident at the time, but it was mostly copying along — the wall showed up in 2025 when I tried building without a tutorial open.",
+      "Saya memperdalam JavaScript dan React, lalu menyadari mengikuti tutorial saja tidak cukup — harus berani membangun dari nol.",
   },
   {
     year: "2025",
-    title: "Broke out of tutorial hell",
+    title: "Membangun sistem utuh, dari API sampai antarmuka",
     description:
-      "Stepped away from tutorials and started building from scratch. Picked up React Native, then Express, Node, and Bun on the backend. Switched to Xubuntu around the same time and never looked back.",
+      "Saya mulai mengerjakan backend, database, dan aplikasi mobile, serta membangun produk sendiri sebagai tempat belajar yang sesungguhnya.",
   },
   {
-    year: "Now",
-    title: "Full-stack, end to end",
+    year: "Sekarang",
+    title: "Menjalankan RensDev",
     description:
-      "Building APIs and web apps day to day, with React Native when a project needs to live on a phone — and slowly working toward running my own home server.",
+      "Fokus saya membantu usaha merapikan operasionalnya lewat website, dashboard, dan sistem custom — sambil terus mengembangkan produk sendiri.",
   },
 ];
 
 export const ABOUT_FUN_FACTS: string[] = [
-  "It all started from just being curious how a website is even made — found a YouTube playlist and went down the rabbit hole from there.",
-  "Daily driver is Xubuntu. Switched after a confusing first attempt at reinstalling Windows (turns out the cursor disappears when you forget the drivers) — ended up learning disk partitioning and a lot of terminal along the way.",
-  "Long-term goal: a home server that's always on, no cold starts, and maybe running my own AI workloads — tired of borrowing Vercel's.",
+  "Solusi paling sederhana yang menyelesaikan masalah selalu lebih baik daripada sistem besar yang tidak terpakai.",
+  "Setiap tahap pengerjaan ditunjukkan lewat demo, supaya masukan datang sebelum semuanya selesai.",
+  "Data internal klien tidak pernah ditampilkan ke publik tanpa izin.",
 ];

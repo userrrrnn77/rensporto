@@ -11,7 +11,7 @@ interface TitleProps {
 
 const SITE_URL = "https://rensdev.my.id";
 const DEFAULT_DESCRIPTION =
-  "Full-stack developer spesialis React, Express, dan React Native (Expo). Bikin web yang cepat dan API yang bisa diandalkan.";
+  "RensDev membuat website dengan dashboard CMS dan sistem operasional untuk UMKM serta usaha multi-cabang.";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 export function Title({
@@ -21,7 +21,7 @@ export function Title({
   image,
   raw = false,
 }: TitleProps) {
-  const fullTitle = raw ? title : `${title} | Rendy`;
+  const fullTitle = raw ? title : `${title} | RensDev`;
   const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}`;
   const ogImage = image
     ? image.startsWith("http")
